@@ -47,6 +47,7 @@ module.exports = grammar({
     import_statement: $ => seq(
       'import',
       $.identifier,
+      optional(seq('as', field('alias', $.identifier))),
       optional(seq('from', $.string)),
       ';'
     ),
