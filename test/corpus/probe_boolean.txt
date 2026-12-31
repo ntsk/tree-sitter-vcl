@@ -1,0 +1,21 @@
+==================
+Probe property with boolean value
+==================
+
+probe p {
+  .url = "/";
+  .expect_close = false;
+}
+
+---
+
+(source_file
+  (probe_declaration
+    (identifier)
+    properties: (probe_properties
+      (probe_property
+        name: (property_name)
+        value: (string))
+      (probe_property
+        name: (property_name)
+        value: (boolean)))))

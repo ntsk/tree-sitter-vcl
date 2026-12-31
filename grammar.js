@@ -115,6 +115,7 @@ module.exports = grammar({
         field('value', choice(
           $.integer,
           $.duration,
+          $.boolean,
         )),
       ),
       ';'

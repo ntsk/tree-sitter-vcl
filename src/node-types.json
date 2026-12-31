@@ -820,6 +820,10 @@
         "required": true,
         "types": [
           {
+            "type": "boolean",
+            "named": true
+          },
+          {
             "type": "duration",
             "named": true
           },
