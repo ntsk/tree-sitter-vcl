@@ -182,6 +182,7 @@ module.exports = grammar({
       $.declaration_statement,
       $.expression_statement,
       $.inline_c,
+      $.block,
     ),
 
     expression_statement: $ => seq(

@@ -320,6 +320,10 @@
       "required": false,
       "types": [
         {
+          "type": "block",
+          "named": true
+        },
+        {
           "type": "call_statement",
           "named": true
         },
