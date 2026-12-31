@@ -253,14 +253,14 @@ module.exports = grammar({
     ),
 
     call_expression: $ => choice(
-      prec(10, seq(
+      prec(11, seq(
         choice(
           $.member_expression,
           $.identifier
         ),
         $.arguments
       )),
-      prec(9, seq(
+      prec(10, seq(
         $.member_expression,
         '(',
         ')'
@@ -315,25 +315,31 @@ module.exports = grammar({
     binary_expression: $ => choice(
       prec.left(1, seq(field('left', $._expression), field('operator', '||'), field('right', $._expression))),
       prec.left(2, seq(field('left', $._expression), field('operator', '&&'), field('right', $._expression))),
-      prec.left(3, seq(field('left', $._expression), field('operator', '=='), field('right', $._expression))),
-      prec.left(3, seq(field('left', $._expression), field('operator', '!='), field('right', $._expression))),
-      prec.left(3, seq(field('left', $._expression), field('operator', '~'), field('right', $._expression))),
-      prec.left(3, seq(field('left', $._expression), field('operator', '!~'), field('right', $._expression))),
-      prec.left(4, seq(field('left', $._expression), field('operator', '<'), field('right', $._expression))),
-      prec.left(4, seq(field('left', $._expression), field('operator', '<='), field('right', $._expression))),
-      prec.left(4, seq(field('left', $._expression), field('operator', '>'), field('right', $._expression))),
-      prec.left(4, seq(field('left', $._expression), field('operator', '>='), field('right', $._expression))),
-      prec.left(5, seq(field('left', $._expression), field('operator', '+'), field('right', $._expression))),
-      prec.left(5, seq(field('left', $._expression), field('operator', '-'), field('right', $._expression))),
-      prec.left(6, seq(field('left', $._expression), field('operator', '*'), field('right', $._expression))),
-      prec.left(6, seq(field('left', $._expression), field('operator', '/'), field('right', $._expression))),
-      prec.left(6, seq(field('left', $._expression), field('operator', '%'), field('right', $._expression))),
+      prec.left(4, seq(field('left', $._expression), field('operator', '=='), field('right', $._expression))),
+      prec.left(4, seq(field('left', $._expression), field('operator', '!='), field('right', $._expression))),
+      prec.left(4, seq(field('left', $._expression), field('operator', '~'), field('right', $._expression))),
+      prec.left(4, seq(field('left', $._expression), field('operator', '!~'), field('right', $._expression))),
+      prec.left(5, seq(field('left', $._expression), field('operator', '<'), field('right', $._expression))),
+      prec.left(5, seq(field('left', $._expression), field('operator', '<='), field('right', $._expression))),
+      prec.left(5, seq(field('left', $._expression), field('operator', '>'), field('right', $._expression))),
+      prec.left(5, seq(field('left', $._expression), field('operator', '>='), field('right', $._expression))),
+      prec.left(6, seq(field('left', $._expression), field('operator', '+'), field('right', $._expression))),
+      prec.left(6, seq(field('left', $._expression), field('operator', '-'), field('right', $._expression))),
+      prec.left(7, seq(field('left', $._expression), field('operator', '*'), field('right', $._expression))),
+      prec.left(7, seq(field('left', $._expression), field('operator', '/'), field('right', $._expression))),
+      prec.left(7, seq(field('left', $._expression), field('operator', '%'), field('right', $._expression))),
     ),
 
-    unary_expression: $ => prec(7, seq(
-      field('operator', choice('!', '-')),
-      field('argument', $._expression)
-    )),
+    unary_expression: $ => choice(
+      prec(3, seq(
+        field('operator', '!'),
+        field('argument', $._expression)
+      )),
+      prec(8, seq(
+        field('operator', '-'),
+        field('argument', $._expression)
+      )),
+    ),
 
     parenthesized_expression: $ => seq(
       '(',
@@ -341,7 +347,7 @@ module.exports = grammar({
       ')'
     ),
 
-    member_expression: $ => prec.left(8, seq(
+    member_expression: $ => prec.left(9, seq(
       choice(
         $.identifier,
         $.call_expression,
