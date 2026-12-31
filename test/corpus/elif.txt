@@ -1,0 +1,25 @@
+==================
+If statement with elif
+==================
+
+sub vcl_recv {
+  if (a) {
+  } elif (b) {
+  } else {
+  }
+}
+
+---
+
+(source_file
+  (subroutine_declaration
+    (identifier)
+    (block
+      (if_statement
+        condition: (condition
+          (identifier))
+        consequence: (block)
+        condition: (condition
+          (identifier))
+        alternative: (block)
+        alternative: (block)))))
