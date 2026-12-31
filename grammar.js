@@ -163,7 +163,7 @@ module.exports = grammar({
       field('condition', $.condition),
       field('consequence', $.block),
       repeat(seq(
-        choice('elsif', 'elseif', seq('else', 'if')),
+        choice('elsif', 'elseif', 'elif', seq('else', 'if')),
         field('condition', $.condition),
         field('alternative', $.block)
       )),

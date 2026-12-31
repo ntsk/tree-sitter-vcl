@@ -11,6 +11,7 @@
   "if"
   "elsif"
   "elseif"
+  "elif"
   "else"
   "return"
   "set"
