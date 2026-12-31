@@ -5,7 +5,7 @@
     "fields": {
       "entries": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "acl_entries",
