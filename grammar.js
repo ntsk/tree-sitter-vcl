@@ -301,7 +301,7 @@ module.exports = grammar({
     string: $ => /"([^"\\]|\\.)*"/,
 
     long_string: $ => token(choice(
-      seq('{"', repeat(choice(/[^"}]/, /"[^}]/)), '"}'),
+      /\{"([^"]|"+[^"}])*"+\}/,
       seq('"""', /(.|\n|\r)*?/, '"""'),
     )),
 
