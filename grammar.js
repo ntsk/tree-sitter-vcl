@@ -282,7 +282,7 @@ module.exports = grammar({
     ),
 
     unary_expression: $ => prec(7, seq(
-      '!',
+      choice('!', '-'),
       $._expression
     )),
 

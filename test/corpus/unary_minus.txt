@@ -1,0 +1,30 @@
+==================
+Unary minus
+==================
+
+sub vcl_backend_response {
+  set beresp.ttl = -1s;
+  set beresp.http.x = 1 - -1;
+}
+
+---
+
+(source_file
+  (subroutine_declaration
+    (identifier)
+    (block
+      (set_statement
+        left: (member_expression
+          (identifier)
+          (identifier))
+        right: (unary_expression
+          (duration)))
+      (set_statement
+        left: (member_expression
+          (identifier)
+          (identifier)
+          (identifier))
+        right: (binary_expression
+          (integer)
+          (unary_expression
+            (integer)))))))
