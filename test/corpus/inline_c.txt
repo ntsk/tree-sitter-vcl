@@ -1,0 +1,20 @@
+==================
+Inline C
+==================
+
+C{
+#include <stdio.h>
+}C
+
+sub vcl_recv {
+  C{ int x = 1; if (x) { x = 2; } }C
+}
+
+---
+
+(source_file
+  (inline_c)
+  (subroutine_declaration
+    (identifier)
+    (block
+      (inline_c))))

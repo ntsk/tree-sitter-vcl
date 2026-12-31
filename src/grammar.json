@@ -39,6 +39,10 @@
         {
           "type": "SYMBOL",
           "name": "subroutine_declaration"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "inline_c"
         }
       ]
     },
@@ -91,6 +95,13 @@
             ]
           }
         ]
+      }
+    },
+    "inline_c": {
+      "type": "TOKEN",
+      "content": {
+        "type": "PATTERN",
+        "value": "C\\{([^}]|\\}+[^}C])*\\}+C"
       }
     },
     "vcl_declaration": {
@@ -522,6 +533,10 @@
         {
           "type": "SYMBOL",
           "name": "expression_statement"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "inline_c"
         }
       ]
     },
