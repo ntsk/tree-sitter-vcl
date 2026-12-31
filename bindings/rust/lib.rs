@@ -48,4 +48,16 @@ mod tests {
             .set_language(&super::LANGUAGE.into())
             .expect("Error loading TreeSitterVcl parser");
     }
+
+    #[test]
+    fn test_can_load_highlights_query() {
+        tree_sitter::Query::new(&super::LANGUAGE.into(), super::HIGHLIGHTS_QUERY)
+            .expect("Error loading highlights query");
+    }
+
+    #[test]
+    fn test_can_load_tags_query() {
+        tree_sitter::Query::new(&super::LANGUAGE.into(), super::TAGS_QUERY)
+            .expect("Error loading tags query");
+    }
 }
