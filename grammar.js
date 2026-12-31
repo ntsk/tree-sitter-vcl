@@ -342,7 +342,11 @@ module.exports = grammar({
     ),
 
     member_expression: $ => prec.left(8, seq(
-      $.identifier,
+      choice(
+        $.identifier,
+        $.call_expression,
+        $.parenthesized_expression,
+      ),
       repeat1(seq('.', $.identifier))
     )),
 

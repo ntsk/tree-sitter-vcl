@@ -1,0 +1,55 @@
+==================
+Method call on a call result
+==================
+
+sub vcl_recv {
+  set req.backend_hint = vdir.backend().resolve();
+}
+
+---
+
+(source_file
+  (subroutine_declaration
+    (identifier)
+    (block
+      (set_statement
+        left: (member_expression
+          (identifier)
+          (identifier))
+        right: (call_expression
+          (member_expression
+            (call_expression
+              (member_expression
+                (identifier)
+                (identifier)))
+            (identifier)))))))
+
+==================
+Method call on a parenthesized expression
+==================
+
+sub vcl_recv {
+  set req.http.x = (req.http.a + "b").upper();
+}
+
+---
+
+(source_file
+  (subroutine_declaration
+    (identifier)
+    (block
+      (set_statement
+        left: (member_expression
+          (identifier)
+          (identifier)
+          (identifier))
+        right: (call_expression
+          (member_expression
+            (parenthesized_expression
+              (binary_expression
+                (member_expression
+                  (identifier)
+                  (identifier)
+                  (identifier))
+                (string)))
+            (identifier)))))))
