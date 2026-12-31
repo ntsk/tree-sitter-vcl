@@ -1,0 +1,23 @@
+==================
+ACL with parenthesized entries
+==================
+
+acl a {
+  ("some.host.invalid");
+  ! ("10.0.0.0"/8);
+  (! "::1");
+}
+
+---
+
+(source_file
+  (acl_declaration
+    (identifier)
+    entries: (acl_entries
+      (acl_entry
+        (string))
+      (acl_entry
+        (string)
+        (integer))
+      (acl_entry
+        (string)))))
