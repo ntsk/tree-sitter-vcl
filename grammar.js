@@ -246,10 +246,21 @@ module.exports = grammar({
     arguments: $ => seq(
       '(',
       optional(seq(
-        $._expression,
-        repeat(seq(',', $._expression))
+        $._argument,
+        repeat(seq(',', $._argument))
       )),
       ')'
+    ),
+
+    _argument: $ => choice(
+      $._expression,
+      $.named_argument,
+    ),
+
+    named_argument: $ => seq(
+      field('name', $.identifier),
+      '=',
+      field('value', $._expression)
     ),
 
     _expression: $ => choice(

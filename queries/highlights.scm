@@ -97,6 +97,9 @@
 (return_statement
   (identifier) @constant)
 
+(named_argument
+  name: (identifier) @variable.parameter)
+
 ;; ACL declarations
 (acl_declaration
   (identifier) @type)
