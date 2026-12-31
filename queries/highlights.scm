@@ -104,6 +104,9 @@
 (acl_declaration
   (identifier) @type)
 
+(acl_flag
+  (identifier) @attribute)
+
 ;; Property names
 (property_name) @property
 
