@@ -1,0 +1,54 @@
+==================
+Declaration names and expression operands are fields
+==================
+
+import std;
+backend b none;
+probe p { }
+acl a { }
+
+sub vcl_recv {
+  if (!req.http.a && req.url ~ "x") {
+    call other;
+  }
+  new d = directors.round_robin();
+}
+
+---
+
+(source_file
+  (import_statement
+    name: (identifier))
+  (backend_declaration
+    name: (identifier)
+    (none))
+  (probe_declaration
+    name: (identifier)
+    properties: (probe_properties))
+  (acl_declaration
+    name: (identifier))
+  (subroutine_declaration
+    name: (identifier)
+    body: (block
+      (if_statement
+        condition: (condition
+          (binary_expression
+            left: (unary_expression
+              argument: (member_expression
+                (identifier)
+                (identifier)
+                (identifier)))
+            right: (binary_expression
+              left: (member_expression
+                (identifier)
+                (identifier))
+              right: (string))))
+        consequence: (block
+          (call_statement
+            name: (identifier))))
+      (declaration_statement
+        name: (identifier)
+        value: (call_expression
+          (member_expression
+            (identifier)
+            (identifier)))))))
