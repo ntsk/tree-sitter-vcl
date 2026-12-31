@@ -1,0 +1,12 @@
+==================
+Empty ACL
+==================
+
+acl a {
+}
+
+---
+
+(source_file
+  (acl_declaration
+    (identifier)))
