@@ -1,0 +1,26 @@
+==================
+Probe request with multiple strings
+==================
+
+probe p {
+  .request =
+    "GET / HTTP/1.1"
+    "Host: example.com"
+    "Connection: close";
+  .expected_response = 200;
+}
+
+---
+
+(source_file
+  (probe_declaration
+    (identifier)
+    properties: (probe_properties
+      (probe_property
+        name: (property_name)
+        value: (string)
+        value: (string)
+        value: (string))
+      (probe_property
+        name: (property_name)
+        value: (integer)))))
