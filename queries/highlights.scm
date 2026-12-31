@@ -8,6 +8,7 @@
   "import"
   "include"
   "from"
+  "as"
   "if"
   "elsif"
   "elseif"
