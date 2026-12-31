@@ -493,22 +493,34 @@
           "members": [
             {
               "type": "SYMBOL",
-              "name": "string"
+              "name": "_acl_address"
             },
             {
               "type": "SEQ",
               "members": [
                 {
+                  "type": "STRING",
+                  "value": "("
+                },
+                {
+                  "type": "CHOICE",
+                  "members": [
+                    {
+                      "type": "STRING",
+                      "value": "!"
+                    },
+                    {
+                      "type": "BLANK"
+                    }
+                  ]
+                },
+                {
                   "type": "SYMBOL",
-                  "name": "string"
+                  "name": "_acl_address"
                 },
                 {
                   "type": "STRING",
-                  "value": "/"
-                },
-                {
-                  "type": "SYMBOL",
-                  "name": "integer"
+                  "value": ")"
                 }
               ]
             }
@@ -517,6 +529,32 @@
         {
           "type": "STRING",
           "value": ";"
+        }
+      ]
+    },
+    "_acl_address": {
+      "type": "CHOICE",
+      "members": [
+        {
+          "type": "SYMBOL",
+          "name": "string"
+        },
+        {
+          "type": "SEQ",
+          "members": [
+            {
+              "type": "SYMBOL",
+              "name": "string"
+            },
+            {
+              "type": "STRING",
+              "value": "/"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "integer"
+            }
+          ]
         }
       ]
     },

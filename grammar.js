@@ -131,10 +131,15 @@ module.exports = grammar({
     acl_entry: $ => seq(
       optional('!'),
       choice(
-        $.string,
-        seq($.string, '/', $.integer)
+        $._acl_address,
+        seq('(', optional('!'), $._acl_address, ')')
       ),
       ';'
+    ),
+
+    _acl_address: $ => choice(
+      $.string,
+      seq($.string, '/', $.integer)
     ),
 
     subroutine_declaration: $ => seq(
