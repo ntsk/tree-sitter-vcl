@@ -1,0 +1,16 @@
+==================
+Backend declared as none
+==================
+
+backend default none;
+backend other None;
+
+---
+
+(source_file
+  (backend_declaration
+    (identifier)
+    (none))
+  (backend_declaration
+    (identifier)
+    (none)))
