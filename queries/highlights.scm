@@ -61,6 +61,7 @@
 ;; Literals
 (string) @string
 (long_string) @string
+(blob) @string.special
 (integer) @number
 (float) @number
 (duration) @number

@@ -95,6 +95,10 @@
           "named": true
         },
         {
+          "type": "blob",
+          "named": true
+        },
+        {
           "type": "boolean",
           "named": true
         },
@@ -213,6 +217,10 @@
         "required": true,
         "types": [
           {
+            "type": "blob",
+            "named": true
+          },
+          {
             "type": "duration",
             "named": true
           },
@@ -246,6 +254,10 @@
       "types": [
         {
           "type": "binary_expression",
+          "named": true
+        },
+        {
+          "type": "blob",
           "named": true
         },
         {
@@ -395,6 +407,10 @@
       "types": [
         {
           "type": "binary_expression",
+          "named": true
+        },
+        {
+          "type": "blob",
           "named": true
         },
         {
@@ -622,6 +638,10 @@
             "named": true
           },
           {
+            "type": "blob",
+            "named": true
+          },
+          {
             "type": "boolean",
             "named": true
           },
@@ -683,6 +703,10 @@
       "types": [
         {
           "type": "binary_expression",
+          "named": true
+        },
+        {
+          "type": "blob",
           "named": true
         },
         {
@@ -843,6 +867,10 @@
             "named": true
           },
           {
+            "type": "blob",
+            "named": true
+          },
+          {
             "type": "boolean",
             "named": true
           },
@@ -924,6 +952,10 @@
         "types": [
           {
             "type": "binary_expression",
+            "named": true
+          },
+          {
+            "type": "blob",
             "named": true
           },
           {
@@ -1054,6 +1086,10 @@
           "named": true
         },
         {
+          "type": "blob",
+          "named": true
+        },
+        {
           "type": "boolean",
           "named": true
         },
@@ -1114,6 +1150,10 @@
       "types": [
         {
           "type": "binary_expression",
+          "named": true
+        },
+        {
+          "type": "blob",
           "named": true
         },
         {
@@ -1291,6 +1331,10 @@
   {
     "type": "backend",
     "named": false
+  },
+  {
+    "type": "blob",
+    "named": true
   },
   {
     "type": "bytes",

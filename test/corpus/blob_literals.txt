@@ -1,0 +1,39 @@
+==================
+Blob literals
+==================
+
+backend b {
+  .host = "a";
+  .preamble = :SGVsbG8=:;
+}
+
+sub vcl_recv {
+  set req.http.x = blob.length(:YWJj:);
+}
+
+---
+
+(source_file
+  (backend_declaration
+    (identifier)
+    properties: (backend_properties
+      (backend_property
+        name: (property_name)
+        value: (string))
+      (backend_property
+        name: (property_name)
+        value: (blob))))
+  (subroutine_declaration
+    (identifier)
+    (block
+      (set_statement
+        left: (member_expression
+          (identifier)
+          (identifier)
+          (identifier))
+        right: (call_expression
+          (member_expression
+            (identifier)
+            (identifier))
+          (arguments
+            (blob)))))))
