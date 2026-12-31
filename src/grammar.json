@@ -406,12 +406,20 @@
           "value": "{"
         },
         {
-          "type": "FIELD",
-          "name": "entries",
-          "content": {
-            "type": "SYMBOL",
-            "name": "acl_entries"
-          }
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "FIELD",
+              "name": "entries",
+              "content": {
+                "type": "SYMBOL",
+                "name": "acl_entries"
+              }
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
         },
         {
           "type": "STRING",

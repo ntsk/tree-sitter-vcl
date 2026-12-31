@@ -116,7 +116,7 @@ module.exports = grammar({
       $.identifier,
       repeat($.acl_flag),
       '{',
-      field('entries', $.acl_entries),
+      optional(field('entries', $.acl_entries)),
       '}'
     ),
 
