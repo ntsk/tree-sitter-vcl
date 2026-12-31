@@ -18,8 +18,8 @@ sub vcl_recv {
 #           ^ variable.builtin
   if (remote.ip ~ purge && req_top.url) {
 #     ^ variable.builtin
-#                ^ variable
-#                         ^ variable.builtin
+#                 ^ variable
+#                          ^ variable.builtin
   }
   set req.http.client = now;
 #     ^ variable.builtin
