@@ -257,6 +257,7 @@ module.exports = grammar({
       $.string,
       $.long_string,
       $.integer,
+      $.float,
       $.duration,
       $.boolean,
       $.identifier,
@@ -304,6 +305,8 @@ module.exports = grammar({
     )),
 
     integer: $ => /\d+/,
+
+    float: $ => /\d+\.\d+/,
 
     duration: $ => /\d+(\.\d+)?(ms|s|m|h|d|w|y)/,
 

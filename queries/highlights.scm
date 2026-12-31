@@ -61,6 +61,7 @@
 (string) @string
 (long_string) @string
 (integer) @number
+(float) @number
 (duration) @number
 (boolean) @boolean
 (version) @number

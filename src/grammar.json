@@ -989,6 +989,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "float"
+        },
+        {
+          "type": "SYMBOL",
           "name": "duration"
         },
         {
@@ -1445,6 +1449,10 @@
     "integer": {
       "type": "PATTERN",
       "value": "\\d+"
+    },
+    "float": {
+      "type": "PATTERN",
+      "value": "\\d+\\.\\d+"
     },
     "duration": {
       "type": "PATTERN",

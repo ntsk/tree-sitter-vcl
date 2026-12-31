@@ -1,0 +1,34 @@
+==================
+Float literals
+==================
+
+sub vcl_recv {
+  if (std.random(0, 1) < 0.5) {
+    set req.http.x = 1.25;
+  }
+}
+
+---
+
+(source_file
+  (subroutine_declaration
+    (identifier)
+    (block
+      (if_statement
+        condition: (condition
+          (binary_expression
+            (call_expression
+              (member_expression
+                (identifier)
+                (identifier))
+              (arguments
+                (integer)
+                (integer)))
+            (float)))
+        consequence: (block
+          (set_statement
+            left: (member_expression
+              (identifier)
+              (identifier)
+              (identifier))
+            right: (float)))))))
