@@ -88,6 +88,7 @@ module.exports = grammar({
           $.string,
           $.integer,
           $.duration,
+          $.blob,
           $.identifier,
         )),
         ';'
@@ -291,6 +292,7 @@ module.exports = grammar({
       $.member_expression,
       $.string,
       $.long_string,
+      $.blob,
       $.integer,
       $.float,
       $.duration,
@@ -339,6 +341,8 @@ module.exports = grammar({
       /\{"([^"]|"+[^"}])*"+\}/,
       seq('"""', /(.|\n|\r)*?/, '"""'),
     )),
+
+    blob: $ => /:[A-Za-z0-9+\/]*={0,2}:/,
 
     integer: $ => /\d+/,
 
