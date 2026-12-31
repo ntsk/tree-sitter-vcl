@@ -14,13 +14,23 @@ The grammar targets VCL as implemented by [Varnish Cache](https://varnish-cache.
 
 Requires Neovim 0.11+ and a C compiler.
 
-With [lazy.nvim](https://github.com/folke/lazy.nvim):
+With [lazy.nvim](https://github.com/folke/lazy.nvim), add a plugin spec file such as `~/.config/nvim/lua/plugins/vcl.lua`:
 
 ```lua
-{ "ntsk/tree-sitter-vcl" }
+return {
+  "ntsk/tree-sitter-vcl",
+}
 ```
 
-That is all. lazy.nvim runs `build.lua` on install and update, which compiles the parser and makes the queries available to Neovim. `*.vcl` files are then detected and highlighted automatically.
+If you pass your plugin list directly to `require("lazy").setup()` instead, add the entry there:
+
+```lua
+require("lazy").setup({
+  { "ntsk/tree-sitter-vcl" },
+})
+```
+
+No further configuration is needed. lazy.nvim runs `build.lua` on install and update, which compiles the parser and makes the queries available to Neovim. `*.vcl` files are then detected and highlighted automatically.
 
 With any other plugin manager, add `ntsk/tree-sitter-vcl` as a plugin and run the build script in the plugin's directory after installing or updating it:
 
