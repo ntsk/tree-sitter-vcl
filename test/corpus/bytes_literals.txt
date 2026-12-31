@@ -1,0 +1,38 @@
+==================
+Bytes literals
+==================
+
+sub vcl_recv {
+  std.cache_req_body(10MB);
+  if (std.bytes(req.http.x, 1.5KB) > 500B) {
+  }
+}
+
+---
+
+(source_file
+  (subroutine_declaration
+    (identifier)
+    (block
+      (expression_statement
+        (call_expression
+          (member_expression
+            (identifier)
+            (identifier))
+          (arguments
+            (bytes))))
+      (if_statement
+        condition: (condition
+          (binary_expression
+            (call_expression
+              (member_expression
+                (identifier)
+                (identifier))
+              (arguments
+                (member_expression
+                  (identifier)
+                  (identifier)
+                  (identifier))
+                (bytes)))
+            (bytes)))
+        consequence: (block)))))
