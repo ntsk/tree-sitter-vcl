@@ -76,6 +76,10 @@
           "named": true
         },
         {
+          "type": "bytes",
+          "named": true
+        },
+        {
           "type": "call_expression",
           "named": true
         },
@@ -218,6 +222,10 @@
           "named": true
         },
         {
+          "type": "bytes",
+          "named": true
+        },
+        {
           "type": "call_expression",
           "named": true
         },
@@ -356,6 +364,10 @@
         },
         {
           "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "bytes",
           "named": true
         },
         {
@@ -569,6 +581,10 @@
           "named": true
         },
         {
+          "type": "bytes",
+          "named": true
+        },
+        {
           "type": "call_expression",
           "named": true
         },
@@ -722,6 +738,10 @@
             "named": true
           },
           {
+            "type": "bytes",
+            "named": true
+          },
+          {
             "type": "call_expression",
             "named": true
           },
@@ -799,6 +819,10 @@
           },
           {
             "type": "boolean",
+            "named": true
+          },
+          {
+            "type": "bytes",
             "named": true
           },
           {
@@ -921,6 +945,10 @@
           "named": true
         },
         {
+          "type": "bytes",
+          "named": true
+        },
+        {
           "type": "call_expression",
           "named": true
         },
@@ -977,6 +1005,10 @@
         },
         {
           "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "bytes",
           "named": true
         },
         {
@@ -1146,6 +1178,10 @@
   {
     "type": "backend",
     "named": false
+  },
+  {
+    "type": "bytes",
+    "named": true
   },
   {
     "type": "call",

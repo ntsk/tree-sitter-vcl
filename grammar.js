@@ -259,6 +259,7 @@ module.exports = grammar({
       $.integer,
       $.float,
       $.duration,
+      $.bytes,
       $.boolean,
       $.identifier,
     ),
@@ -309,6 +310,8 @@ module.exports = grammar({
     float: $ => /\d+\.\d+/,
 
     duration: $ => /\d+(\.\d+)?(ms|s|m|h|d|w|y)/,
+
+    bytes: $ => /\d+(\.\d+)?(B|KB|MB|GB|TB)/,
 
     boolean: $ => choice('true', 'false'),
 
