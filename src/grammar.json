@@ -596,6 +596,10 @@
                       "value": "elseif"
                     },
                     {
+                      "type": "STRING",
+                      "value": "elif"
+                    },
+                    {
                       "type": "SEQ",
                       "members": [
                         {
