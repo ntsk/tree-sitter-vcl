@@ -1,0 +1,17 @@
+==================
+Import with alias
+==================
+
+import directors as dir;
+import foo as bar from "/path/libvmod_foo.so";
+
+---
+
+(source_file
+  (import_statement
+    (identifier)
+    alias: (identifier))
+  (import_statement
+    (identifier)
+    alias: (identifier)
+    (string)))
