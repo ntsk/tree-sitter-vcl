@@ -1,0 +1,29 @@
+==================
+Nested block
+==================
+
+sub vcl_recv {
+  {
+    set req.http.x = "1";
+    {
+    }
+  }
+  return (pass);
+}
+
+---
+
+(source_file
+  (subroutine_declaration
+    (identifier)
+    (block
+      (block
+        (set_statement
+          left: (member_expression
+            (identifier)
+            (identifier)
+            (identifier))
+          right: (string))
+        (block))
+      (return_statement
+        (identifier)))))
