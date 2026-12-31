@@ -114,9 +114,16 @@ module.exports = grammar({
     acl_declaration: $ => seq(
       'acl',
       $.identifier,
+      repeat($.acl_flag),
       '{',
       field('entries', $.acl_entries),
       '}'
+    ),
+
+    acl_flag: $ => seq(
+      choice('+', '-'),
+      $.identifier,
+      optional(seq('(', $.acl_flag, ')'))
     ),
 
     acl_entries: $ => repeat1($.acl_entry),

@@ -1,0 +1,41 @@
+==================
+ACL with flags
+==================
+
+acl purge +log -pedantic {
+  "localhost";
+}
+
+---
+
+(source_file
+  (acl_declaration
+    (identifier)
+    (acl_flag
+      (identifier))
+    (acl_flag
+      (identifier))
+    entries: (acl_entries
+      (acl_entry
+        (string)))))
+
+==================
+ACL fold flag with sub-flag
+==================
+
+acl a +fold(-report) {
+  "x";
+}
+
+---
+
+(source_file
+  (acl_declaration
+    (identifier)
+    (acl_flag
+      (identifier)
+      (acl_flag
+        (identifier)))
+    entries: (acl_entries
+      (acl_entry
+        (string)))))
