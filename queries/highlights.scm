@@ -103,6 +103,9 @@
 (named_argument
   name: (identifier) @variable.parameter)
 
+(include_flag
+  (identifier) @attribute)
+
 ;; ACL declarations
 (acl_declaration
   (identifier) @type)

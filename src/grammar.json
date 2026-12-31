@@ -200,12 +200,41 @@
           "value": "include"
         },
         {
+          "type": "REPEAT",
+          "content": {
+            "type": "SYMBOL",
+            "name": "include_flag"
+          }
+        },
+        {
           "type": "SYMBOL",
           "name": "string"
         },
         {
           "type": "STRING",
           "value": ";"
+        }
+      ]
+    },
+    "include_flag": {
+      "type": "SEQ",
+      "members": [
+        {
+          "type": "CHOICE",
+          "members": [
+            {
+              "type": "STRING",
+              "value": "+"
+            },
+            {
+              "type": "STRING",
+              "value": "-"
+            }
+          ]
+        },
+        {
+          "type": "SYMBOL",
+          "name": "identifier"
         }
       ]
     },

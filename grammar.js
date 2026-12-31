@@ -54,8 +54,14 @@ module.exports = grammar({
 
     include_statement: $ => seq(
       'include',
+      repeat($.include_flag),
       $.string,
       ';'
+    ),
+
+    include_flag: $ => seq(
+      choice('+', '-'),
+      $.identifier
     ),
 
     backend_declaration: $ => seq(

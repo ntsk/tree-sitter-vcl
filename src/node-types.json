@@ -597,13 +597,32 @@
     }
   },
   {
-    "type": "include_statement",
+    "type": "include_flag",
     "named": true,
     "fields": {},
     "children": {
       "multiple": false,
       "required": true,
       "types": [
+        {
+          "type": "identifier",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "include_statement",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": true,
+      "types": [
+        {
+          "type": "include_flag",
+          "named": true
+        },
         {
           "type": "string",
           "named": true
