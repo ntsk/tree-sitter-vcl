@@ -1,0 +1,27 @@
+==================
+Long string containing closing braces
+==================
+
+sub vcl_synth {
+  set resp.body = {"<style>body { color: red }</style> "quoted" "};
+  synthetic({"a}"} + {"b"});
+}
+
+---
+
+(source_file
+  (subroutine_declaration
+    (identifier)
+    (block
+      (set_statement
+        left: (member_expression
+          (identifier)
+          (identifier))
+        right: (long_string))
+      (expression_statement
+        (call_expression
+          (identifier)
+          (arguments
+            (binary_expression
+              (long_string)
+              (long_string))))))))
