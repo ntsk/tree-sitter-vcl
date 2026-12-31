@@ -110,11 +110,13 @@ module.exports = grammar({
     probe_property: $ => seq(
       field('name', $.property_name),
       '=',
-      field('value', choice(
-        $.string,
-        $.integer,
-        $.duration,
-      )),
+      choice(
+        repeat1(field('value', $.string)),
+        field('value', choice(
+          $.integer,
+          $.duration,
+        )),
+      ),
       ';'
     ),
 
