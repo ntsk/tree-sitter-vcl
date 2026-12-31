@@ -84,6 +84,10 @@
           "named": true
         },
         {
+          "type": "float",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -219,6 +223,10 @@
         },
         {
           "type": "duration",
+          "named": true
+        },
+        {
+          "type": "float",
           "named": true
         },
         {
@@ -359,6 +367,10 @@
           "named": true
         },
         {
+          "type": "float",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -426,6 +438,11 @@
         }
       ]
     }
+  },
+  {
+    "type": "float",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "function_call",
@@ -557,6 +574,10 @@
         },
         {
           "type": "duration",
+          "named": true
+        },
+        {
+          "type": "float",
           "named": true
         },
         {
@@ -709,6 +730,10 @@
             "named": true
           },
           {
+            "type": "float",
+            "named": true
+          },
+          {
             "type": "identifier",
             "named": true
           },
@@ -782,6 +807,10 @@
           },
           {
             "type": "duration",
+            "named": true
+          },
+          {
+            "type": "float",
             "named": true
           },
           {
@@ -900,6 +929,10 @@
           "named": true
         },
         {
+          "type": "float",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -955,6 +988,10 @@
           "named": true
         },
         {
+          "type": "float",
+          "named": true
+        },
+        {
           "type": "identifier",
           "named": true
         },
@@ -1000,6 +1037,11 @@
         ]
       }
     }
+  },
+  {
+    "type": "version",
+    "named": true,
+    "fields": {}
   },
   {
     "type": "!",
@@ -1201,10 +1243,6 @@
   {
     "type": "vcl",
     "named": false
-  },
-  {
-    "type": "version",
-    "named": true
   },
   {
     "type": "{",
