@@ -251,6 +251,7 @@ module.exports = grammar({
     _expression: $ => choice(
       $.binary_expression,
       $.unary_expression,
+      $.parenthesized_expression,
       $.call_expression,
       $.member_expression,
       $.string,
@@ -283,6 +284,12 @@ module.exports = grammar({
       '!',
       $._expression
     )),
+
+    parenthesized_expression: $ => seq(
+      '(',
+      $._expression,
+      ')'
+    ),
 
     member_expression: $ => prec.left(8, seq(
       $.identifier,
