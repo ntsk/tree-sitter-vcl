@@ -63,6 +63,7 @@
 (integer) @number
 (float) @number
 (duration) @number
+(bytes) @number
 (boolean) @boolean
 (version) @number
 

@@ -997,6 +997,10 @@
         },
         {
           "type": "SYMBOL",
+          "name": "bytes"
+        },
+        {
+          "type": "SYMBOL",
           "name": "boolean"
         },
         {
@@ -1466,6 +1470,10 @@
     "duration": {
       "type": "PATTERN",
       "value": "\\d+(\\.\\d+)?(ms|s|m|h|d|w|y)"
+    },
+    "bytes": {
+      "type": "PATTERN",
+      "value": "\\d+(\\.\\d+)?(B|KB|MB|GB|TB)"
     },
     "boolean": {
       "type": "CHOICE",
