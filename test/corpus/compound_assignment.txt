@@ -1,0 +1,37 @@
+==================
+Compound assignment operators
+==================
+
+sub vcl_backend_response {
+  set beresp.ttl += 1h;
+  set beresp.ttl -= 1s;
+  set beresp.grace *= 2;
+  set beresp.grace /= 2;
+}
+
+---
+
+(source_file
+  (subroutine_declaration
+    (identifier)
+    (block
+      (set_statement
+        left: (member_expression
+          (identifier)
+          (identifier))
+        right: (duration))
+      (set_statement
+        left: (member_expression
+          (identifier)
+          (identifier))
+        right: (duration))
+      (set_statement
+        left: (member_expression
+          (identifier)
+          (identifier))
+        right: (integer))
+      (set_statement
+        left: (member_expression
+          (identifier)
+          (identifier))
+        right: (integer)))))
