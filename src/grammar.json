@@ -420,6 +420,10 @@
                   {
                     "type": "SYMBOL",
                     "name": "duration"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "boolean"
                   }
                 ]
               }
