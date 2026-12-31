@@ -1,0 +1,46 @@
+==================
+Named arguments
+==================
+
+sub vcl_recv {
+  set req.http.x = std.ip(s = req.http.y, fallback = client.ip);
+  std.log("a", level = 1);
+}
+
+---
+
+(source_file
+  (subroutine_declaration
+    (identifier)
+    (block
+      (set_statement
+        left: (member_expression
+          (identifier)
+          (identifier)
+          (identifier))
+        right: (call_expression
+          (member_expression
+            (identifier)
+            (identifier))
+          (arguments
+            (named_argument
+              name: (identifier)
+              value: (member_expression
+                (identifier)
+                (identifier)
+                (identifier)))
+            (named_argument
+              name: (identifier)
+              value: (member_expression
+                (identifier)
+                (identifier))))))
+      (expression_statement
+        (call_expression
+          (member_expression
+            (identifier)
+            (identifier))
+          (arguments
+            (string)
+            (named_argument
+              name: (identifier)
+              value: (integer))))))))
