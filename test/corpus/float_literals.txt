@@ -12,19 +12,19 @@ sub vcl_recv {
 
 (source_file
   (subroutine_declaration
-    (identifier)
-    (block
+    name: (identifier)
+    body: (block
       (if_statement
         condition: (condition
           (binary_expression
-            (call_expression
+            left: (call_expression
               (member_expression
                 (identifier)
                 (identifier))
               (arguments
                 (integer)
                 (integer)))
-            (float)))
+            right: (float)))
         consequence: (block
           (set_statement
             left: (member_expression

@@ -12,22 +12,22 @@ sub vcl_recv {
 
 (source_file
   (subroutine_declaration
-    (identifier)
-    (block
+    name: (identifier)
+    body: (block
       (if_statement
         condition: (condition
           (binary_expression
-            (member_expression
+            left: (member_expression
               (identifier)
               (identifier)
               (identifier))
-            (parenthesized_expression
+            right: (parenthesized_expression
               (binary_expression
-                (member_expression
+                left: (member_expression
                   (identifier)
                   (identifier)
                   (identifier))
-                (member_expression
+                right: (member_expression
                   (identifier)
                   (identifier)
                   (identifier))))))
@@ -49,15 +49,15 @@ sub vcl_recv {
 
 (source_file
   (subroutine_declaration
-    (identifier)
-    (block
+    name: (identifier)
+    body: (block
       (if_statement
         condition: (condition
           (unary_expression
-            (parenthesized_expression
+            argument: (parenthesized_expression
               (binary_expression
-                (identifier)
-                (identifier)))))
+                left: (identifier)
+                right: (identifier)))))
         consequence: (block
           (set_statement
             left: (member_expression

@@ -12,8 +12,8 @@ sub vcl_recv {
 
 (source_file
   (subroutine_declaration
-    (identifier)
-    (block
+    name: (identifier)
+    body: (block
       (expression_statement
         (call_expression
           (member_expression
@@ -24,7 +24,7 @@ sub vcl_recv {
       (if_statement
         condition: (condition
           (binary_expression
-            (call_expression
+            left: (call_expression
               (member_expression
                 (identifier)
                 (identifier))
@@ -34,5 +34,5 @@ sub vcl_recv {
                   (identifier)
                   (identifier))
                 (bytes)))
-            (bytes)))
+            right: (bytes)))
         consequence: (block)))))
