@@ -1,0 +1,38 @@
+==================
+Negation binds looser than comparison
+==================
+
+sub vcl_recv {
+  if (!req.http.a ~ "x" && !b) {
+  }
+  set req.http.c = -1 + 2;
+}
+
+---
+
+(source_file
+  (subroutine_declaration
+    name: (identifier)
+    body: (block
+      (if_statement
+        condition: (condition
+          (binary_expression
+            left: (unary_expression
+              argument: (binary_expression
+                left: (member_expression
+                  (identifier)
+                  (identifier)
+                  (identifier))
+                right: (string)))
+            right: (unary_expression
+              argument: (identifier))))
+        consequence: (block))
+      (set_statement
+        left: (member_expression
+          (identifier)
+          (identifier)
+          (identifier))
+        right: (binary_expression
+          left: (unary_expression
+            argument: (integer))
+          right: (integer))))))
