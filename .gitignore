@@ -47,3 +47,7 @@ zig-out/
 *.tar.gz
 *.tgz
 *.zip
+
+# Neovim artifacts
+/parser/
+/queries/vcl/
