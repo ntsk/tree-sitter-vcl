@@ -155,7 +155,7 @@
     "fields": {
       "properties": {
         "multiple": false,
-        "required": true,
+        "required": false,
         "types": [
           {
             "type": "backend_properties",
@@ -165,11 +165,15 @@
       }
     },
     "children": {
-      "multiple": false,
+      "multiple": true,
       "required": true,
       "types": [
         {
           "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "none",
           "named": true
         }
       ]
@@ -1360,6 +1364,10 @@
   {
     "type": "new",
     "named": false
+  },
+  {
+    "type": "none",
+    "named": true
   },
   {
     "type": "probe",

@@ -66,6 +66,7 @@
 (duration) @number
 (bytes) @number
 (boolean) @boolean
+(none) @constant.builtin
 (version) @number
 
 ;; Comments

@@ -60,9 +60,17 @@ module.exports = grammar({
     backend_declaration: $ => seq(
       'backend',
       $.identifier,
-      '{',
-      field('properties', $.backend_properties),
-      '}'
+      choice(
+        seq(
+          '{',
+          field('properties', $.backend_properties),
+          '}'
+        ),
+        seq(
+          alias(choice('none', 'None'), $.none),
+          ';'
+        )
+      )
     ),
 
     backend_properties: $ => repeat1($.backend_property),
