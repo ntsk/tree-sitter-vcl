@@ -1,0 +1,18 @@
+==================
+Include with glob flag
+==================
+
+include +glob "./conf.d/*.vcl";
+include -glob "plain.vcl";
+
+---
+
+(source_file
+  (include_statement
+    (include_flag
+      (identifier))
+    (string))
+  (include_statement
+    (include_flag
+      (identifier))
+    (string)))
