@@ -8,7 +8,8 @@
       "file-types": [
         "vcl"
       ],
-      "injection-regex": "^vcl$"
+      "injection-regex": "^vcl$",
+      "highlights": "queries/highlights.scm"
     }
   ],
   "metadata": {
