@@ -175,7 +175,7 @@ module.exports = grammar({
     set_statement: $ => seq(
       'set',
       field('left', $._expression),
-      '=',
+      field('operator', choice('=', '+=', '-=', '*=', '/=')),
       field('right', $._expression),
       ';'
     ),
