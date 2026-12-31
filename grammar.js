@@ -46,7 +46,7 @@ module.exports = grammar({
 
     import_statement: $ => seq(
       'import',
-      $.identifier,
+      field('name', $.identifier),
       optional(seq('as', field('alias', $.identifier))),
       optional(seq('from', $.string)),
       ';'
@@ -66,7 +66,7 @@ module.exports = grammar({
 
     backend_declaration: $ => seq(
       'backend',
-      $.identifier,
+      field('name', $.identifier),
       choice(
         seq(
           '{',
@@ -104,7 +104,7 @@ module.exports = grammar({
 
     probe_declaration: $ => seq(
       'probe',
-      $.identifier,
+      field('name', $.identifier),
       field('properties', $.probe_properties)
     ),
 
@@ -132,7 +132,7 @@ module.exports = grammar({
 
     acl_declaration: $ => seq(
       'acl',
-      $.identifier,
+      field('name', $.identifier),
       repeat($.acl_flag),
       '{',
       optional(field('entries', $.acl_entries)),
@@ -163,8 +163,8 @@ module.exports = grammar({
 
     subroutine_declaration: $ => seq(
       'sub',
-      $.identifier,
-      $.block
+      field('name', $.identifier),
+      field('body', $.block)
     ),
 
     block: $ => seq(
@@ -237,18 +237,18 @@ module.exports = grammar({
 
     call_statement: $ => seq(
       'call',
-      $.identifier,
+      field('name', $.identifier),
       ';'
     ),
 
     declaration_statement: $ => seq(
       'new',
-      $.identifier,
+      field('name', $.identifier),
       '=',
-      choice(
+      field('value', choice(
         $.call_expression,
         $.function_call
-      ),
+      )),
       ';'
     ),
 
@@ -313,26 +313,26 @@ module.exports = grammar({
     ),
 
     binary_expression: $ => choice(
-      prec.left(1, seq($._expression, '||', $._expression)),
-      prec.left(2, seq($._expression, '&&', $._expression)),
-      prec.left(3, seq($._expression, '==', $._expression)),
-      prec.left(3, seq($._expression, '!=', $._expression)),
-      prec.left(3, seq($._expression, '~', $._expression)),
-      prec.left(3, seq($._expression, '!~', $._expression)),
-      prec.left(4, seq($._expression, '<', $._expression)),
-      prec.left(4, seq($._expression, '<=', $._expression)),
-      prec.left(4, seq($._expression, '>', $._expression)),
-      prec.left(4, seq($._expression, '>=', $._expression)),
-      prec.left(5, seq($._expression, '+', $._expression)),
-      prec.left(5, seq($._expression, '-', $._expression)),
-      prec.left(6, seq($._expression, '*', $._expression)),
-      prec.left(6, seq($._expression, '/', $._expression)),
-      prec.left(6, seq($._expression, '%', $._expression)),
+      prec.left(1, seq(field('left', $._expression), field('operator', '||'), field('right', $._expression))),
+      prec.left(2, seq(field('left', $._expression), field('operator', '&&'), field('right', $._expression))),
+      prec.left(3, seq(field('left', $._expression), field('operator', '=='), field('right', $._expression))),
+      prec.left(3, seq(field('left', $._expression), field('operator', '!='), field('right', $._expression))),
+      prec.left(3, seq(field('left', $._expression), field('operator', '~'), field('right', $._expression))),
+      prec.left(3, seq(field('left', $._expression), field('operator', '!~'), field('right', $._expression))),
+      prec.left(4, seq(field('left', $._expression), field('operator', '<'), field('right', $._expression))),
+      prec.left(4, seq(field('left', $._expression), field('operator', '<='), field('right', $._expression))),
+      prec.left(4, seq(field('left', $._expression), field('operator', '>'), field('right', $._expression))),
+      prec.left(4, seq(field('left', $._expression), field('operator', '>='), field('right', $._expression))),
+      prec.left(5, seq(field('left', $._expression), field('operator', '+'), field('right', $._expression))),
+      prec.left(5, seq(field('left', $._expression), field('operator', '-'), field('right', $._expression))),
+      prec.left(6, seq(field('left', $._expression), field('operator', '*'), field('right', $._expression))),
+      prec.left(6, seq(field('left', $._expression), field('operator', '/'), field('right', $._expression))),
+      prec.left(6, seq(field('left', $._expression), field('operator', '%'), field('right', $._expression))),
     ),
 
     unary_expression: $ => prec(7, seq(
-      choice('!', '-'),
-      $._expression
+      field('operator', choice('!', '-')),
+      field('argument', $._expression)
     )),
 
     parenthesized_expression: $ => seq(

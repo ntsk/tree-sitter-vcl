@@ -11,7 +11,7 @@ probe p {
 
 (source_file
   (probe_declaration
-    (identifier)
+    name: (identifier)
     properties: (probe_properties
       (probe_property
         name: (property_name)

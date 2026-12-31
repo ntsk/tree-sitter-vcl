@@ -11,8 +11,8 @@ sub vcl_recv {
 
 (source_file
   (subroutine_declaration
-    (identifier)
-    (block
+    name: (identifier)
+    body: (block
       (set_statement
         left: (member_expression
           (identifier)

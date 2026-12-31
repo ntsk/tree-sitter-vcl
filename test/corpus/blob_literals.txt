@@ -15,7 +15,7 @@ sub vcl_recv {
 
 (source_file
   (backend_declaration
-    (identifier)
+    name: (identifier)
     properties: (backend_properties
       (backend_property
         name: (property_name)
@@ -24,8 +24,8 @@ sub vcl_recv {
         name: (property_name)
         value: (blob))))
   (subroutine_declaration
-    (identifier)
-    (block
+    name: (identifier)
+    body: (block
       (set_statement
         left: (member_expression
           (identifier)

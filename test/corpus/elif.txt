@@ -13,8 +13,8 @@ sub vcl_recv {
 
 (source_file
   (subroutine_declaration
-    (identifier)
-    (block
+    name: (identifier)
+    body: (block
       (if_statement
         condition: (condition
           (identifier))

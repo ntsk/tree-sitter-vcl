@@ -11,20 +11,20 @@ sub vcl_backend_response {
 
 (source_file
   (subroutine_declaration
-    (identifier)
-    (block
+    name: (identifier)
+    body: (block
       (set_statement
         left: (member_expression
           (identifier)
           (identifier))
         right: (unary_expression
-          (duration)))
+          argument: (duration)))
       (set_statement
         left: (member_expression
           (identifier)
           (identifier)
           (identifier))
         right: (binary_expression
-          (integer)
-          (unary_expression
-            (integer)))))))
+          left: (integer)
+          right: (unary_expression
+            argument: (integer)))))))

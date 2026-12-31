@@ -10,8 +10,8 @@ sub vcl_recv {
 
 (source_file
   (subroutine_declaration
-    (identifier)
-    (block
+    name: (identifier)
+    body: (block
       (set_statement
         left: (member_expression
           (identifier)
@@ -36,8 +36,8 @@ sub vcl_recv {
 
 (source_file
   (subroutine_declaration
-    (identifier)
-    (block
+    name: (identifier)
+    body: (block
       (set_statement
         left: (member_expression
           (identifier)
@@ -47,9 +47,9 @@ sub vcl_recv {
           (member_expression
             (parenthesized_expression
               (binary_expression
-                (member_expression
+                left: (member_expression
                   (identifier)
                   (identifier)
                   (identifier))
-                (string)))
+                right: (string)))
             (identifier)))))))

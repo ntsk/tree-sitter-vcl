@@ -10,7 +10,7 @@ acl purge +log -pedantic {
 
 (source_file
   (acl_declaration
-    (identifier)
+    name: (identifier)
     (acl_flag
       (identifier))
     (acl_flag
@@ -31,7 +31,7 @@ acl a +fold(-report) {
 
 (source_file
   (acl_declaration
-    (identifier)
+    name: (identifier)
     (acl_flag
       (identifier)
       (acl_flag

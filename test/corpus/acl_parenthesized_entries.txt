@@ -12,7 +12,7 @@ acl a {
 
 (source_file
   (acl_declaration
-    (identifier)
+    name: (identifier)
     entries: (acl_entries
       (acl_entry
         (string))

@@ -11,8 +11,8 @@ sub vcl_synth {
 
 (source_file
   (subroutine_declaration
-    (identifier)
-    (block
+    name: (identifier)
+    body: (block
       (set_statement
         left: (member_expression
           (identifier)
@@ -23,5 +23,5 @@ sub vcl_synth {
           (identifier)
           (arguments
             (binary_expression
-              (long_string)
-              (long_string))))))))
+              left: (long_string)
+              right: (long_string))))))))
