@@ -293,6 +293,10 @@
           "named": true
         },
         {
+          "type": "inline_c",
+          "named": true
+        },
+        {
           "type": "return_statement",
           "named": true
         },
@@ -895,6 +899,10 @@
           "named": true
         },
         {
+          "type": "inline_c",
+          "named": true
+        },
+        {
           "type": "probe_declaration",
           "named": true
         },
@@ -1231,6 +1239,10 @@
   {
     "type": "include",
     "named": false
+  },
+  {
+    "type": "inline_c",
+    "named": true
   },
   {
     "type": "integer",

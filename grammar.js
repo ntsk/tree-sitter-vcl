@@ -25,6 +25,7 @@ module.exports = grammar({
       $.probe_declaration,
       $.acl_declaration,
       $.subroutine_declaration,
+      $.inline_c,
     ),
 
     comment: $ => token(choice(
@@ -32,6 +33,8 @@ module.exports = grammar({
       seq('//', /.*/),
       seq('/*', /[^*]*\*+([^/*][^*]*\*+)*/, '/'),
     )),
+
+    inline_c: $ => token(/C\{([^}]|\}+[^}C])*\}+C/),
 
     vcl_declaration: $ => seq(
       'vcl',
@@ -147,6 +150,7 @@ module.exports = grammar({
       $.call_statement,
       $.declaration_statement,
       $.expression_statement,
+      $.inline_c,
     ),
 
     expression_statement: $ => seq(
