@@ -23,7 +23,7 @@
     "binding.gyp",
     "prebuilds/**",
     "bindings/node/*",
-    "queries/*",
+    "queries/*.scm",
     "src/**",
     "*.wasm"
   ],

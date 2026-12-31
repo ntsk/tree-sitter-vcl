@@ -12,76 +12,25 @@ The grammar targets VCL as implemented by [Varnish Cache](https://varnish-cache.
 
 ### Neovim
 
-Neovim (0.11+) has built-in tree-sitter support. The parser must be compiled to a shared library and placed on the runtime path along with the queries.
+Requires Neovim 0.11+ and a C compiler.
 
-Both methods below require the [tree-sitter CLI](https://github.com/tree-sitter/tree-sitter/blob/master/crates/cli/README.md) on `$PATH` and a C compiler.
-
-#### Using lazy.nvim
+With [lazy.nvim](https://github.com/folke/lazy.nvim):
 
 ```lua
-{
-  "ntsk/tree-sitter-vcl",
-  build = function(plugin)
-    local data = vim.fn.stdpath("data")
-    local parser_dir = data .. "/site/parser"
-    local queries_dir = data .. "/site/queries/vcl"
-    vim.fn.mkdir(parser_dir, "p")
-    vim.fn.mkdir(queries_dir, "p")
-    vim.fn.system({ "tree-sitter", "build", "-o", parser_dir .. "/vcl.so", plugin.dir })
-    for _, query in ipairs(vim.fn.glob(plugin.dir .. "/queries/*.scm", false, true)) do
-      vim.fn.system({ "cp", query, queries_dir .. "/" })
-    end
-  end,
-  ft = "vcl",
-  init = function()
-    vim.filetype.add({ extension = { vcl = "vcl" } })
-  end,
-  config = function()
-    vim.api.nvim_create_autocmd("FileType", {
-      pattern = "vcl",
-      callback = function() vim.treesitter.start() end,
-    })
-  end,
-}
+{ "ntsk/tree-sitter-vcl" }
 ```
 
-`:Lazy update` rebuilds the parser whenever the grammar changes upstream.
+That is all. lazy.nvim runs `build.lua` on install and update, which compiles the parser and makes the queries available to Neovim. `*.vcl` files are then detected and highlighted automatically.
 
-#### Manual setup
-
-If you don't use a plugin manager, build the parser and copy the queries yourself:
+With any other plugin manager, add `ntsk/tree-sitter-vcl` as a plugin and run the build script in the plugin's directory after installing or updating it:
 
 ```sh
-git clone https://github.com/ntsk/tree-sitter-vcl
-cd tree-sitter-vcl
-
-mkdir -p "$HOME/.local/share/nvim/site/parser"
-tree-sitter build -o "$HOME/.local/share/nvim/site/parser/vcl.so"
-
-mkdir -p "$HOME/.local/share/nvim/site/queries/vcl"
-cp queries/*.scm "$HOME/.local/share/nvim/site/queries/vcl/"
-```
-
-Then add this to your Neovim config:
-
-```lua
-vim.filetype.add({
-  extension = {
-    vcl = "vcl",
-  },
-})
-
-vim.api.nvim_create_autocmd("FileType", {
-  pattern = "vcl",
-  callback = function()
-    vim.treesitter.start()
-  end,
-})
+nvim -l build.lua
 ```
 
 #### Folding
 
-`queries/folds.scm` enables tree-sitter based folding. Turn it on for VCL buffers inside the `FileType` callback:
+`queries/folds.scm` enables tree-sitter based folding. To turn it on for VCL buffers, add this to `after/ftplugin/vcl.lua` in your config:
 
 ```lua
 vim.wo.foldmethod = "expr"
@@ -102,6 +51,12 @@ npx tree-sitter parse example.vcl
 ```
 
 After editing `grammar.js`, re-run `npx tree-sitter generate` to update `src/parser.c` and friends, then `npx tree-sitter test` to run the corpus tests under `test/corpus/` together with the query tests under `test/highlight/` and `test/tags/`.
+
+The Neovim integration (`build.lua`, `ftdetect/`, `ftplugin/`) has a smoke test that needs Neovim and a C compiler:
+
+```sh
+nvim --clean --headless -l test/nvim/smoke.lua
+```
 
 ## References
 
